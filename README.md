@@ -4,7 +4,7 @@
 
 HUD形式的灵感来源为：Advanced compass。
 
-![展示图](/img/img1.jpg "TITLE")
+![展示图](img/img1.png "TITLE")
 
 ## 项目特性
 
