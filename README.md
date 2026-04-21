@@ -1,7 +1,10 @@
 # Direction HUD
 
 `Direction HUD` 是一个基于 NeoForge `26.1.2` 的客户端方向 HUD Mod。
-HUD形式的灵感来源为：Advanced compass
+
+HUD形式的灵感来源为：Advanced compass。
+
+![展示图](/img/img1.jpg "TITLE")
 
 ## 项目特性
 
