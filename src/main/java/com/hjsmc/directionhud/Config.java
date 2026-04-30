@@ -9,6 +9,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue IMMERSIVE_COMPASS;
     public static final ModConfigSpec.BooleanValue COLOR_NORTH;
     public static final ModConfigSpec.BooleanValue INVERT_COMPASS;
+    public static final ModConfigSpec.BooleanValue DIRECTION_NUMBER_ENABLED;
     public static final ModConfigSpec.IntValue X_OFFSET;
     public static final ModConfigSpec.IntValue Y_OFFSET;
     public static final ModConfigSpec.IntValue BAR_HEIGHT;
@@ -45,6 +46,11 @@ public final class Config {
                 .comment("Swap the compass scrolling direction.")
                 .translation("directionhud.configuration.hud.invertCompass")
                 .define("invertCompass", false);
+
+        DIRECTION_NUMBER_ENABLED = BUILDER
+                .comment("Render the current compass heading number at the center of the HUD bar.")
+                .translation("directionhud.configuration.hud.directionNumber")
+                .define("directionNumber", true);
 
         X_OFFSET = BUILDER
                 .comment("Horizontal offset from the screen center in pixels.")

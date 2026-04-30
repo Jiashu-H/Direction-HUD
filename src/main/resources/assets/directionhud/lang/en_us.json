@@ -16,6 +16,8 @@
   "directionhud.configuration.hud.colorNorth.tooltip": "Render the north marker in red.",
   "directionhud.configuration.hud.invertCompass": "Invert Compass",
   "directionhud.configuration.hud.invertCompass.tooltip": "Swap the compass scrolling direction.",
+  "directionhud.configuration.hud.directionNumber": "Show Heading Number",
+  "directionhud.configuration.hud.directionNumber.tooltip": "Show the current compass heading number at the center of the HUD bar.",
   "directionhud.configuration.hud.xOffset": "Horizontal Offset",
   "directionhud.configuration.hud.xOffset.tooltip": "Offset the compass HUD from the screen center in pixels.",
   "directionhud.configuration.hud.yOffset": "Vertical Offset",

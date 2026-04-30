@@ -11,6 +11,9 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class DirectionHudOverlay {
     private static final int BACKGROUND_COLOR = 0x66000000;
     private static final int OUTLINE_COLOR = 0xFF000000;
@@ -35,7 +38,8 @@ public final class DirectionHudOverlay {
         int barHeight = Config.BAR_HEIGHT.getAsInt();
         int lineThickness = Config.LINE_THICKNESS.getAsInt();
         int lineLength = Config.LINE_LENGTH.getAsInt();
-        int rotation = CompassLayout.rotationFromYaw(minecraft.gameRenderer.getMainCamera().yRot());
+        float yaw = minecraft.gameRenderer.getMainCamera().yRot();
+        int rotation = CompassLayout.rotationFromYaw(yaw);
         CompassChromeLayout.Chrome chrome = CompassChromeLayout.chrome(centerX, posY, lineLength, barHeight, lineThickness);
         HudFadeProfile fadeProfile = new HudFadeProfile(
                 chrome.background().x(),
@@ -49,8 +53,11 @@ public final class DirectionHudOverlay {
         drawFadedRect(guiGraphics, chrome.topLine(), CHROME_COLOR, fadeProfile);
         drawFadedRect(guiGraphics, chrome.bottomLine(), CHROME_COLOR, fadeProfile);
 
-        for (CompassLayout.Marker marker : CompassLayout.markersForRotation(rotation, Config.INVERT_COMPASS.get(), Config.COLOR_NORTH.get(), lineLength)) {
+        List<CompassLayout.Marker> markers = CompassLayout.markersForRotation(rotation, Config.INVERT_COMPASS.get(), Config.COLOR_NORTH.get(), lineLength);
+        List<DirectionNumberDisplay.LabelBounds> markerBounds = new ArrayList<>(markers.size());
+        for (CompassLayout.Marker marker : markers) {
             int markerX = centerX + marker.xOffset();
+            markerBounds.add(DirectionNumberDisplay.LabelBounds.fromCenter(markerX, minecraft.font.width(marker.text())));
             int outlineColor = fadeProfile.colorAt(OUTLINE_COLOR, markerX);
             int fillColor = fadeProfile.colorAt(CHROME_COLOR, markerX);
             drawPointers(guiGraphics, CompassChromeLayout.pointerPair(markerX, chrome.background().y(), barHeight), outlineColor, fillColor);
@@ -60,6 +67,19 @@ public final class DirectionHudOverlay {
                     markerX,
                     textBaseY + marker.yOffset(),
                     fadeProfile.colorAt(marker.color(), markerX));
+        }
+
+        if (Config.DIRECTION_NUMBER_ENABLED.get()) {
+            String headingText = String.valueOf(DirectionNumberDisplay.headingFromYaw(yaw));
+            DirectionNumberDisplay.LabelBounds headingBounds = DirectionNumberDisplay.LabelBounds.fromCenter(centerX, minecraft.font.width(headingText));
+            if (DirectionNumberDisplay.shouldRender(headingBounds, markerBounds)) {
+                guiGraphics.centeredText(
+                        minecraft.font,
+                        headingText,
+                        centerX,
+                        textBaseY,
+                        fadeProfile.colorAt(CHROME_COLOR, centerX));
+            }
         }
 
         if (Config.COORDINATES_ENABLED.get()) {
